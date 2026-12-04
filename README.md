@@ -85,21 +85,25 @@ client-deliverable-review-tracker/
 ## Installation
 
 ```bash
-git clone <your-repository-url>
+git clone https://github.com/siddhipatil13/client-deliverable-review-tracker.git
 cd client-deliverable-review-tracker
 npm install
 ```
 
 ## Environment configuration
 
-Optional. Copy `.env.example` if you want to change defaults (the app reads plain environment variables):
+Optional. The application reads `process.env` directly and does **not** use `dotenv`, so copying `.env.example` to `.env` will not load variables automatically. To change the defaults, set `PORT` and `DB_PATH` directly in your terminal or environment (or pass `--env-file=.env` to Node.js):
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `PORT` | `3000` | Port for the web server |
 | `DB_PATH` | `database/submissions.db` | SQLite file location |
 
-Example: `PORT=4000 npm start` (macOS/Linux) or `$env:PORT=4000; npm start` (PowerShell).
+Examples:
+
+- macOS/Linux: `PORT=4000 DB_PATH=database/dev.db npm start`
+- PowerShell: `$env:PORT=4000; $env:DB_PATH="database/dev.db"; npm start`
+- With a `.env` file: `node --env-file=.env server/index.js`
 
 ## Running the application
 
@@ -237,13 +241,6 @@ BASE_URL=http://localhost:3000 python3 tests/e2e/browser_check.py
 
 Results of the runs performed during development are recorded in [`test-log.md`](test-log.md).
 
-## Preparing for GitHub
+## Repository & Git ignore
 
-`node_modules/`, the SQLite database files, `.env` and logs are git-ignored. Nothing has been pushed anywhere. To publish when you are ready:
-
-```bash
-git add .
-git commit -m "Client Deliverable Review Tracker"
-git remote add origin https://github.com/<you>/<repo>.git
-git push -u origin main
-```
+Published on GitHub at <https://github.com/siddhipatil13/client-deliverable-review-tracker>. `node_modules/`, SQLite database files (`database/*.db*`), `.env`, and logs are excluded via `.gitignore`.
