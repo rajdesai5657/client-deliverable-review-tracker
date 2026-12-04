@@ -87,23 +87,37 @@ client-deliverable-review-tracker/
 ```bash
 git clone https://github.com/siddhipatil13/client-deliverable-review-tracker.git
 cd client-deliverable-review-tracker
-npm install
+npm ci
 ```
 
 ## Environment configuration
 
-Optional. The application reads `process.env` directly and does **not** use `dotenv`, so copying `.env.example` to `.env` will not load variables automatically. To change the defaults, set `PORT` and `DB_PATH` directly in your terminal or environment (or pass `--env-file=.env` to Node.js):
+The application reads `process.env` directly and does **not** use `dotenv`. Configure `PORT` and `DB_PATH` using terminal environment variables or Node's `--env-file` option (`.env.example` is included only as a reference for variable names):
 
 | Variable | Default | Meaning |
 | --- | --- | --- |
 | `PORT` | `3000` | Port for the web server |
 | `DB_PATH` | `database/submissions.db` | SQLite file location |
 
-Examples:
+### Examples
 
-- macOS/Linux: `PORT=4000 DB_PATH=database/dev.db npm start`
-- PowerShell: `$env:PORT=4000; $env:DB_PATH="database/dev.db"; npm start`
-- With a `.env` file: `node --env-file=.env server/index.js`
+- **macOS/Linux environment variables:**
+
+  ```bash
+  PORT=4000 DB_PATH=database/dev.db npm start
+  ```
+
+- **PowerShell environment variables:**
+
+  ```powershell
+  $env:PORT=4000; $env:DB_PATH="database/dev.db"; npm start
+  ```
+
+- **Node `--env-file=.env`:**
+
+  ```bash
+  node --env-file=.env server/index.js
+  ```
 
 ## Running the application
 
@@ -215,7 +229,7 @@ Runs 28 tests (Node's built-in runner, real server on a random port, temporary d
 
 ### Manual test: both review outcomes
 
-1. `npm start`, open the **Developer Dashboard** and submit a project (e.g. title `Manual Test A`, URL `https://github.com/octo-org/manual-a`, any summary of 10+ characters). A success toast appears and it shows as **Pending**.
+1. `npm start`, open the **Developer Dashboard** and submit a project (e.g. title `Manual Test A`, URL `https://github.com/octo-org/manual-a`, and any non-empty summary). A success toast appears and it shows as **Pending**.
 2. Open the **Reviewer Dashboard**. The new submission is at the top.
 3. **Approved outcome:** click **Approve**. The badge turns green *Approved* immediately; a toast confirms it.
 4. Submit a second project, then click **Request Changes** on it.
