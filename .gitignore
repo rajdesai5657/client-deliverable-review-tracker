@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# SQLite database files (created automatically at first start)
+database/*.db
+database/*.db-journal
+database/*.db-wal
+database/*.db-shm
+!database/.gitkeep
+
+# Environment
+.env
+
+# Logs & OS/editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

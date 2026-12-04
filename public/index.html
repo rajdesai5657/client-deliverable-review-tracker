@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Developer Dashboard · Client Deliverable Review Tracker</title>
+  <meta name="description" content="Submit project deliverables for client review." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232456e6'/%3E%3Cpath d='M7 12.5l3.2 3.2L17 9' fill='none' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar" id="sidebar" aria-label="Primary">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">Deliverable Review</div>
+          <div class="brand-sub">Client Review Tracker</div>
+        </div>
+      </div>
+      <div class="nav-label">Workspace</div>
+      <nav class="nav">
+        <a href="/" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 18l6-6-6-6"/><path d="M8 6l-6 6 6 6"/></svg>
+          Developer Dashboard
+        </a>
+        <a href="/reviewer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg>
+          Reviewer Dashboard
+        </a>
+      </nav>
+      <div class="sidebar-footer">Every deliverable, one source of truth.</div>
+    </aside>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="main">
+      <header class="topbar">
+        <button class="icon-btn" id="nav-toggle" type="button" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+        <strong>Developer Dashboard</strong>
+      </header>
+
+      <main class="container">
+        <div class="page-header">
+          <div>
+            <div class="eyebrow">Developer</div>
+            <h1>Submit a deliverable</h1>
+            <p>Share your GitHub repository for client review. New submissions start as <strong>Pending</strong> and appear instantly on the reviewer dashboard.</p>
+          </div>
+        </div>
+
+        <div class="dev-grid">
+          <section class="card card-pad" aria-labelledby="form-title">
+            <h2 class="card-title" id="form-title">New submission</h2>
+            <p class="card-sub">All fields are required.</p>
+
+            <form id="submission-form" novalidate style="margin-top: 22px">
+              <div class="field">
+                <label for="title">Project title <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="title" name="title" type="text" maxlength="120" placeholder="e.g. Customer Portal Redesign" autocomplete="off" aria-describedby="title-error" required />
+                <div class="field-error" id="title-error" role="alert"></div>
+              </div>
+
+              <div class="field">
+                <label for="github_url">GitHub repository URL <span class="req" aria-hidden="true">*</span></label>
+                <input class="input" id="github_url" name="github_url" type="url" placeholder="https://github.com/owner/repository" autocomplete="off" aria-describedby="github_url-error github_url-hint" required />
+                <div class="hint" id="github_url-hint">Format: https://github.com/owner/repository</div>
+                <div class="field-error" id="github_url-error" role="alert"></div>
+              </div>
+
+              <div class="field">
+                <label for="summary">Short project summary <span class="req" aria-hidden="true">*</span></label>
+                <textarea class="input" id="summary" name="summary" maxlength="1000" placeholder="What does this deliverable include? What should the reviewer look at?" aria-describedby="summary-error" required></textarea>
+                <div class="counter"><span id="summary-count">0</span> / 1000</div>
+                <div class="field-error" id="summary-error" role="alert"></div>
+              </div>
+
+              <button class="btn btn-primary btn-block" id="submit-btn" type="submit">Submit for review</button>
+            </form>
+          </section>
+
+          <aside class="card" aria-labelledby="recent-title">
+            <div class="recent-head">
+              <h2 class="card-title" id="recent-title">Recent submissions</h2>
+              <p class="card-sub">Latest status of your deliverables.</p>
+            </div>
+            <ul class="recent-list" id="recent-list" aria-live="polite"></ul>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="/js/common.js"></script>
+  <script src="/js/developer.js"></script>
+</body>
+</html>
